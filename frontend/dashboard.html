@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- ADMIN DASHBOARD: table to manage the announcements (Edit / Delete work once the backend exists) -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard - University of Boumerdès</title>
+  <link rel="icon" href="img/logo.png">
+  <!-- All the design is in style.css -->
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body data-page="dashboard">
+  <!-- ADMIN LAYOUT: menu on the left, content on the right -->
+  <div class="admin">
+    <aside class="sidebar">
+      <img class="login-logo" src="img/logo.png" alt="Logo of the university">
+      <p><strong>University of Boumerdès</strong><br><small>Admin panel</small></p>
+      <a href="dashboard.html" class="active">Dashboard</a>
+      <a href="announcements.html">Public announcements</a>
+      <a href="index.html">View website</a>
+      <a href="login.html" data-logout>Sign out</a>
+    </aside>
+    <main class="admin-main">
+      <div class="page-head">
+        <div>
+          <p class="small-text">Administration</p>
+          <h1>Dashboard</h1>
+          <p>Manage the announcements shown on the university website.</p>
+        </div>
+        <a class="btn" href="form.html">+ Add Announcement</a>
+      </div>
+
+      <h2>Announcements <small>(<span id="totalCount">0</span> total)</small></h2>
+      <p id="adminNotice" class="admin-notice" role="status" aria-live="polite"></p>
+      <!-- One row = one announcement -->
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Title</th>
+              <th>Date</th>
+              <th>Category</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="announcementList">
+            <tr><td colspan="4" class="loading-message">Loading announcements...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- ADMIN FORM: add (or edit) an announcement -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Add announcement - University of Boumerdès</title>
+  <link rel="icon" href="img/logo.png">
+  <!-- All the design is in style.css -->
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body data-page="form">
+  <!-- ADMIN LAYOUT: menu on the left, content on the right -->
+  <div class="admin">
+    <aside class="sidebar">
+      <img class="login-logo" src="img/logo.png" alt="Logo of the university">
+      <p><strong>University of Boumerdès</strong><br><small>Admin panel</small></p>
+      <a href="dashboard.html" class="active">Dashboard</a>
+      <a href="announcements.html">Public announcements</a>
+      <a href="index.html">View website</a>
+      <a href="login.html" data-logout>Sign out</a>
+    </aside>
+    <main class="admin-main">
+      <p class="small-text">Administration</p>
+      <h1 id="formHeading">Add announcement</h1>
+
+      <form id="announcementForm" class="form">
+        <label for="title">Title</label>
+        <input type="text" id="title" name="title" maxlength="200" required>
+
+        <label for="category">Category</label>
+        <select id="category" name="category">
+          <option>Campus</option>
+          <option>Academic</option>
+          <option>Events</option>
+        </select>
+
+        <label for="content">Content</label>
+        <textarea id="content" name="content" rows="6" required></textarea>
+
+        <p id="formMessage" role="status" hidden></p>
+        <button class="btn" id="publishButton" type="submit">Publish</button>
+        <a class="btn btn-light" href="dashboard.html">Cancel</a>
+      </form>
+    </main>
+  </div>
+</body>
+</html>

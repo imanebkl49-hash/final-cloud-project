@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- HOME PAGE: welcome, latest announcements, about, 3 departments -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home - University of Boumerdès</title>
+  <link rel="icon" href="img/logo.png">
+  <!-- All the design is in style.css -->
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body data-page="home">
+  <!-- HEADER: logo on the white side, menu on the green side -->
+  <header class="header">
+    <a class="logo-area" href="index.html">
+      <img src="img/logo.png" alt="Logo of the university">
+      <span><strong>University of Boumerdès</strong><br><small>Information &amp; Announcements</small></span>
+    </a>
+    <nav class="menu-bar">
+      <a href="index.html" class="active">Home</a>
+      <a href="departments.html">Departments</a>
+      <a href="announcements.html">Announcements</a>
+      <a href="login.html" class="login-link">Admin login</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- HERO: light band. Welcome text on the left, 2 photos on the right -->
+    <section class="hero-band">
+      <div class="container hero">
+        <div class="hero-text">
+          <p class="small-text">Official university portal</p>
+          <h1>Welcome to Our University</h1>
+          <p class="lead">A simple place to find what you need for your studies: department information, registration dates, exam schedules and official campus announcements.</p>
+          <a class="btn" href="departments.html">Explore Departments →</a>
+          <a class="btn btn-light" href="announcements.html">Read Announcements</a>
+        </div>
+        <div class="hero-photos">
+          <img class="photo-big" src="img/campus.jpg" alt="Campus">
+          <p class="caption">Boumerdès, Algeria</p>
+          <img src="img/entrance.jpg" alt="Main entrance">
+          <p class="caption">Main entrance</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+
+      <!-- LATEST ANNOUNCEMENTS (later: read from the database) -->
+      <section class="section">
+        <div class="section-title">
+          <h2>Latest announcements</h2>
+          <a href="announcements.html">All announcements →</a>
+        </div>
+        <div class="grid-2" id="homeAnnouncements">
+          <p class="loading-message">Loading announcements...</p>
+        </div>
+      </section>
+
+      <!-- ABOUT THE UNIVERSITY: text on the left, list on the right -->
+      <section class="section">
+        <div class="about">
+          <div>
+            <p class="small-text">About the university</p>
+            <h2>A public university serving students across the region.</h2>
+            <p>Our seven departments combine classroom teaching with laboratory work and practical projects, giving students the knowledge and skills they need for their future.</p>
+            <a class="btn" href="departments.html">Explore departments →</a>
+          </div>
+          <div>
+            <h3>What you'll find here</h3>
+            <ul class="check-list">
+              <li>The seven departments and what each one teaches</li>
+              <li>Official announcements, exam dates and registration notices</li>
+              <li>Information for students, staff and visitors</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- DEPARTMENTS: only 3 here, the full list is on departments.html -->
+      <section class="section">
+        <p class="small-text">Faculties and departments</p>
+        <div class="section-title">
+          <h2>Our Departments</h2>
+          <a href="departments.html">View all departments →</a>
+        </div>
+        <p>Seven departments, each with its own teaching team and academic focus.</p>
+        <div class="grid-3" id="homeDepartments">
+          <p class="loading-message">Loading departments...</p>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- FOOTER: 4 columns -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-cols">
+        <div>
+          <img class="footer-logo" src="img/logo.png" alt="Logo of the university">
+          <p><strong>University of Boumerdès</strong></p>
+          <p>Official information for students, staff and visitors. Avenue de l'Indépendance, Boumerdès, Algeria.</p>
+          <p>info@univ-boumerdes.dz<br>+213 24 79 12 40</p>
+        </div>
+        <div>
+          <h4>Menu</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="departments.html">Departments</a></li>
+            <li><a href="announcements.html">Announcements</a></li>
+            <li><a href="login.html">Admin Login</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Departments</h4>
+          <ul>
+          <li><a href="departments.html#biology">Biology</a></li>
+          <li><a href="departments.html#chemistry">Chemistry</a></li>
+          <li><a href="departments.html#computer-science">Computer Science</a></li>
+          <li><a href="departments.html#languages">Languages</a></li>
+          <li><a href="departments.html#mathematics">Mathematics</a></li>
+          <li><a href="departments.html#medicine">Medicine</a></li>
+          <li><a href="departments.html#physics">Physics</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Stay informed</h4>
+          <p>Exam dates, registration periods and campus news are published in the official announcements feed.</p>
+          <a class="btn btn-light" href="announcements.html">Read announcements</a>
+        </div>
+      </div>
+      <p class="copyright">© 2026 University of Boumerdès. All rights reserved. </p>
+    </div>
+  </footer>
+</body>
+</html>
