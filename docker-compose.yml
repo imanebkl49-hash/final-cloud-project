@@ -1,0 +1,55 @@
+# Two containers on one private network:
+#   db  -> PostgreSQL (not published to the outside, data in a named volume)
+#   web -> Flask application (port 5000 published to the VM)
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: university_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-university}
+      POSTGRES_USER: ${POSTGRES_USER:-university_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in the .env file}
+    volumes:
+      # persistent data (survives container removal)
+      - pgdata:/var/lib/postgresql/data
+      # tables + sample data, executed only the FIRST time the volume is empty
+      - ./backend/database/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    networks:
+      - appnet
+    # no "ports:" on purpose: the database is reachable only from the web container
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  web:
+    build: .
+    image: university_web
+    container_name: university_web
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_HOST: db                       # service name = DNS name on the Docker network
+      DB_PORT: 5432
+      DB_NAME: ${POSTGRES_DB:-university}
+      DB_USER: ${POSTGRES_USER:-university_user}
+      DB_PASSWORD: ${POSTGRES_PASSWORD}
+      SECRET_KEY: ${SECRET_KEY:?Set SECRET_KEY in the .env file}
+      COOKIE_SECURE: "0"                # the VM is served over plain HTTP
+    ports:
+      - "5000:5000"
+    networks:
+      - appnet
+
+networks:
+  appnet:
+    name: university_net
+
+volumes:
+  pgdata:
+    name: university_pgdata
