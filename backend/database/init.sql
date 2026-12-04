@@ -1,5 +1,4 @@
--- University database: departments, announcements, administrator account.
--- All data below is fictional.
+
 
 CREATE TABLE departments (
     id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
@@ -22,7 +21,6 @@ CREATE TABLE users (
 );
 
 
--- Departments (the names match the pictures in frontend/img/dept/)
 INSERT INTO departments (name, description) VALUES
 ('Biology', 'The Biology Department focuses on the study of living organisms and their environment. Students explore cell biology, genetics, microbiology and ecology.'),
 ('Chemistry', 'The Chemistry Department studies the composition, properties and reactions of different substances. Students learn organic and inorganic chemistry through lessons and laboratory work.'),
@@ -33,7 +31,7 @@ INSERT INTO departments (name, description) VALUES
 ('Physics', 'The Physics Department explores the laws of nature through mechanics, electricity, magnetism, optics and practical experiments.');
 
 
--- Announcements (oldest first, with explicit dates)
+
 INSERT INTO announcements (title, content, category, created_at) VALUES
 ('Start of the Academic Year', 'The new academic year begins on 15 September. Students are invited to complete their registration before classes start.', 'Academic', '2026-09-01 09:00:00+01'),
 ('Open Day', 'The university welcomes future students on Saturday, 12 October. Come and discover our departments, academic programs and campus facilities.', 'Events', '2026-10-01 09:00:00+01'),
