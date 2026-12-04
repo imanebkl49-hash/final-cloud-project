@@ -6,9 +6,7 @@
    ========================================== */
 
 
-/* ========== 1. GENERAL ========== */
 
-/* Colors used everywhere: change them here and the whole site changes */
 :root {
   --green: #35453d;        /* main dark green */
   --green-light: #4a5f54;  /* green when the mouse is over a button */
@@ -53,7 +51,7 @@ img {
   max-width: 100%;
 }
 
-/* Outline when using the keyboard (Tab key) */
+
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
@@ -63,7 +61,6 @@ textarea:focus-visible {
   outline-offset: 2px;
 }
 
-/* Centers the content of the page */
 .container {
   max-width: 1100px;
   margin: 0 auto;
@@ -80,9 +77,8 @@ textarea:focus-visible {
 }
 
 
-/* ========== 2. HEADER ========== */
+/* 2. HEADER*/
 
-/* Header = white part (logo) + green part (menu) */
 .header {
   display: flex;
   justify-content: space-between;
@@ -113,7 +109,7 @@ textarea:focus-visible {
   color: var(--muted);
 }
 
-/* The green part. clip-path cuts the left side in a slanted line */
+
 .menu-bar {
   display: flex;
   align-items: center;
@@ -151,7 +147,7 @@ textarea:focus-visible {
 }
 
 
-/* ========== 3. BUTTONS ========== */
+/* 3. BUTTONS  */
 
 .btn {
   display: inline-block;
@@ -171,7 +167,6 @@ textarea:focus-visible {
   text-decoration: none;
 }
 
-/* White button with a green border */
 .btn-light {
   background: #fff;
   color: var(--green);
@@ -197,15 +192,14 @@ textarea:focus-visible {
 }
 
 
-/* ========== 4. HOME PAGE ========== */
+/* 4. HOME PAGE */
 
-/* Light band behind the hero (same color as the page titles) */
+
 .hero-band {
   background: var(--tint);
   border-bottom: 1px solid var(--line);
 }
 
-/* Hero: text on the left, photos on the right */
 .hero {
   display: flex;
   gap: 48px;
@@ -252,7 +246,7 @@ textarea:focus-visible {
   padding-top: 44px;
 }
 
-/* Title on the left, link on the right, thin line under */
+
 .section-title {
   display: flex;
   justify-content: space-between;
@@ -268,7 +262,7 @@ textarea:focus-visible {
   margin: 0;
 }
 
-/* About box: 2 columns (text + list) */
+
 .about {
   display: grid;
   grid-template-columns: 1.3fr 1fr;
@@ -299,7 +293,7 @@ textarea:focus-visible {
   font-weight: bold;
 }
 
-/* Title banner at the top of the inner pages */
+
 .page-title {
   padding: 28px 0 16px;
   border-bottom: 1px solid var(--line);
@@ -311,9 +305,9 @@ textarea:focus-visible {
 }
 
 
-/* ========== 5. CARDS ========== */
+/* 5. CARDS  */
 
-/* Grids: 2 or 3 columns */
+
 .grid-2 {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -326,7 +320,7 @@ textarea:focus-visible {
   gap: 18px;
 }
 
-/* Announcement card: green bar on the left */
+
 .card {
   padding: 16px 20px;
   border: 1px solid var(--line);
@@ -348,7 +342,7 @@ textarea:focus-visible {
   color: var(--muted);
 }
 
-/* Category label (Campus / Academic / Events) */
+
 .badge {
   margin-right: 6px;
   padding: 2px 8px;
@@ -359,7 +353,7 @@ textarea:focus-visible {
   font-weight: 600;
 }
 
-/* Department card: picture on top, text below */
+
 .dept {
   overflow: hidden;
   border: 1px solid var(--line);
@@ -389,7 +383,7 @@ textarea:focus-visible {
 }
 
 
-/* ========== 6. FOOTER ========== */
+/* 6. FOOTER */
 
 .footer {
   margin-top: 56px;
@@ -446,13 +440,11 @@ textarea:focus-visible {
 }
 
 
-/* ========== 7. LOGIN PAGE and FORMS ========== */
+/*  7. LOGIN PAGE and FORMS  */
 
 .login-page {
   background: var(--tint);
 }
-
-/* White card in the middle of the page */
 .login-box {
   max-width: 400px;
   margin: 60px auto;
@@ -492,7 +484,7 @@ textarea:focus {
   border-color: var(--green);
 }
 
-/* Red error text (login) */
+
 .error {
   margin-top: 10px;
   color: #b3261e;
@@ -512,9 +504,8 @@ textarea:focus {
 }
 
 
-/* ========== 8. ADMIN PAGES ========== */
+/*  8. ADMIN PAGES  */
 
-/* Menu on the left, content on the right */
 .admin {
   display: flex;
   min-height: 100vh;
@@ -557,7 +548,7 @@ textarea:focus {
   background: #f8faf8;
 }
 
-/* Title on the left, button on the right */
+
 .page-head {
   display: flex;
   justify-content: space-between;
@@ -583,7 +574,6 @@ th {
   background: var(--tint);
 }
 
-/* Every second row is a little darker, row under the mouse is green */
 tr:nth-child(even) td {
   background: #fafcfa;
 }
@@ -593,9 +583,8 @@ tr:hover td {
 }
 
 
-/* ========== 9. PHONES AND TABLETS ========== */
+/*9. PHONES AND TABLETS */
 
-/* These rules only work on screens smaller than 800px */
 @media (max-width: 800px) {
 
   h1 { font-size: 30px; }
@@ -640,14 +629,13 @@ tr:hover td {
     flex-direction: column;
   }
 
-  /* Table can be scrolled sideways on a small screen */
   .table-wrap {
     overflow-x: auto;
   }
 }
 
 
-/* ========== LOADING / MESSAGES (filled by app.js) ========== */
+/* LOADING / MESSAGES (filled by app.js)*/
 .loading-message, .empty-state { grid-column: 1 / -1; color: var(--muted); }
 .admin-notice { margin: 0 0 12px; font-size: 15px; color: #1f6137; }
 .admin-notice:empty { display: none; }
