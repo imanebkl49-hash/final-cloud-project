@@ -1,4 +1,4 @@
-"""Create or reset the administrator account interactively."""
+
 import getpass
 
 from werkzeug.security import generate_password_hash
