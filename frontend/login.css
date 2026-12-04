@@ -1,6 +1,5 @@
-/* login.css - styles of the admin login page only (kept from the previous design) */
 
-/* ---------- 1. VARIABLES ---------- */
+/*  1. VARIABLES  */
 :root {
   --green: #35453d;
   --green-hover: #41564b;
@@ -19,8 +18,6 @@
   --shadow-hover: 0 2px 4px rgba(38, 51, 45, .06), 0 10px 24px rgba(38, 51, 45, .09);
 }
 
-
-/* ---------- 2. BASE ---------- */
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 
@@ -64,8 +61,6 @@ select:focus-visible, textarea:focus-visible {
 }
 .lead { font-size: 1.1rem; color: var(--muted); max-width: 540px; }
 
-
-/* ---------- 4. BUTTONS ---------- */
 .btn {
   display: inline-block;
   padding: 11px 22px;
@@ -91,7 +86,6 @@ select:focus-visible, textarea:focus-visible {
 .full-width { width: 100%; }
 
 
-/* ---------- 11. LOGIN ---------- */
 .login-page {
   min-height: 100vh;
   display: grid; place-items: center;
@@ -116,8 +110,6 @@ select:focus-visible, textarea:focus-visible {
 .login-back a { color: var(--green); font-weight: 600; }
 .login-back a:hover { color: var(--gold); }
 
-
-/* ---------- 13. FORMS ---------- */
 label { display: block; margin: 16px 0 6px; font-size: .9rem; font-weight: 600; }
 input, select, textarea {
   width: 100%;
